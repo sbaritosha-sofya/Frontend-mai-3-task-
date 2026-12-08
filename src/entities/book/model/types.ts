@@ -7,4 +7,7 @@ export interface Book {
   year: number;
   pages: number;
   description: string;
+  rating: number;
+  inStock: boolean;
+  oldPrice?: number;
 }

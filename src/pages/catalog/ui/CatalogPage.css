@@ -1,13 +1,19 @@
 .catalog-hero {
+  margin-bottom: 1.6rem;
+}
+.catalog-hero .eyebrow {
+  margin-bottom: 0.5rem;
+}
+.catalog-hero-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
-  margin-bottom: 1.6rem;
 }
-.catalog-hero h1 { margin-bottom: 0.3rem; }
-.catalog-hero .muted { max-width: 46ch; margin: 0; }
+.catalog-hero-row h1 {
+  margin-bottom: 0;
+}
 
 .book-grid {
   display: grid;
@@ -17,4 +23,10 @@
 
 @media (max-width: 560px) {
   .book-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 1.1rem 0.9rem; }
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }

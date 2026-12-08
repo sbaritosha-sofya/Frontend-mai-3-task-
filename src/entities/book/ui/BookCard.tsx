@@ -1,7 +1,7 @@
-import type { Book } from "../model/types";
-import { formatPrice } from "../../../shared/lib/formatPrice";
-import { Cover } from "./Cover";
 import "./BookCard.css";
+import { Cover } from "./Cover";
+import { formatPrice } from "../../../shared/lib/formatPrice";
+import type { Book } from "../model/types";
 
 interface BookCardProps {
   book: Book;
@@ -9,20 +9,50 @@ interface BookCardProps {
 }
 
 export function BookCard({ book, onAdd }: BookCardProps) {
+  const discount = book.oldPrice
+    ? Math.round((1 - book.price / book.oldPrice) * 100)
+    : 0;
+
   return (
-    <article className="book-card">
+    <article className={"book-card" + (book.inStock ? "" : " is-out")}>
       <div className="book-card-cover">
         <Cover book={book} />
       </div>
       <div className="book-card-body">
-        <span className="book-genre">{book.genre}</span>
+        <div className="book-card-top">
+          <span className="book-genre">{book.genre}</span>
+          <span className="book-rating">★ {book.rating.toFixed(1)}</span>
+        </div>
         <h3 className="book-card-title">{book.title}</h3>
         <p className="book-card-author">{book.author}</p>
         <div className="book-card-foot">
-          <span className="price">{formatPrice(book.price)}</span>
-          <button className="btn btn-add" type="button" onClick={onAdd}>
-            В корзину
-          </button>
+          <div className="price-group">
+            <div className="price-main">
+              <span className="price">{formatPrice(book.price)}</span>
+              {discount > 0 ? (
+                <span className="price-discount">-{discount}%</span>
+              ) : null}
+            </div>
+            {book.oldPrice ? (
+              <span className="price-old">{formatPrice(book.oldPrice)}</span>
+            ) : null}
+          </div>
+          {book.inStock ? (
+            <button
+              className="btn-add-icon"
+              type="button"
+              onClick={onAdd}
+              aria-label="Добавить в корзину"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8.5 9a3.5 3.5 0 0 1 7 0" />
+                <path d="M4.5 9h15l-1.6 9.6a2 2 0 0 1-2 1.4H8.1a2 2 0 0 1-2-1.4L4.5 9Z" />
+                <path d="M9.5 12.5v4.5M14.5 12.5v4.5" />
+              </svg>
+            </button>
+          ) : (
+            <span className="out-of-stock">Нет в наличии</span>
+          )}
         </div>
       </div>
     </article>

@@ -160,3 +160,31 @@
 }
 .cart-empty h2 { margin: 0; }
 .cart-empty .muted { margin: 0 0 0.8rem; }
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.cart-head h1 {
+  margin-bottom: 0;
+}
+.cart-clear-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  top: -2px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.cart-clear-icon:hover {
+  color: var(--brand-bright);
+  transform: scale(1.12);
+}
