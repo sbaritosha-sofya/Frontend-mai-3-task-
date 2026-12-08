@@ -1,5 +1,9 @@
+import { Link, NavLink } from "react-router-dom";
 import favicon from "../../../shared/assets/favicon.svg";
 import "./Header.css";
+
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? "is-active" : undefined;
 
 export function Header() {
   return (
@@ -9,17 +13,20 @@ export function Header() {
           <span className="logo-mark" aria-hidden="true">
             <img src={favicon} alt="" width={34} height={34} />
           </span>
-          <a className="logo-name" href="#/" aria-label="Литератория — на главную">
+          <Link className="logo-name" to="/" aria-label="Литератория — на главную">
             <span className="logo-text">
               Литера<em>тория</em>
             </span>
-          </a>
+          </Link>
         </div>
 
         <nav className="main-nav" aria-label="Основная навигация">
-          <a href="#/" className="is-active" aria-current="page">
+          <NavLink to="/" end className={navClass}>
             Каталог
-          </a>
+          </NavLink>
+          <NavLink to="/cart" className={navClass}>
+            Корзина
+          </NavLink>
         </nav>
       </div>
     </header>
