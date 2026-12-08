@@ -55,15 +55,30 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
+.cover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.cover-number {
+  flex: none;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.95;
+}
+
 .cover--sm { width: 62px; border-radius: 5px 7px 7px 5px; }
 .cover--sm .cover-face {
-  padding: 12% 8% 12% 18%;
-  justify-content: flex-start;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
 }
-.cover--sm .cover-genre {
-  font-size: 0.52rem;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-}
+.cover--sm .cover-top { justify-content: center; }
+.cover--sm .cover-number { font-size: 1.1rem; }
 .cover--sm .cover-title,
 .cover--sm .cover-author { display: none; }

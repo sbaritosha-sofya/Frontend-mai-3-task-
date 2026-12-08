@@ -5,9 +5,10 @@ import "./BookCard.css";
 
 interface BookCardProps {
   book: Book;
+  onAdd?: () => void;
 }
 
-export function BookCard({ book }: BookCardProps) {
+export function BookCard({ book, onAdd }: BookCardProps) {
   return (
     <article className="book-card">
       <div className="book-card-cover">
@@ -19,7 +20,7 @@ export function BookCard({ book }: BookCardProps) {
         <p className="book-card-author">{book.author}</p>
         <div className="book-card-foot">
           <span className="price">{formatPrice(book.price)}</span>
-          <button className="btn btn-add" type="button">
+          <button className="btn btn-add" type="button" onClick={onAdd}>
             В корзину
           </button>
         </div>

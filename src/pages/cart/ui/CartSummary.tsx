@@ -13,14 +13,6 @@ export function CartSummary({ count, total }: CartSummaryProps) {
         <span>Товаров</span>
         <span>{count} шт.</span>
       </div>
-      <div className="summary-row">
-        <span>Сумма</span>
-        <span>{formatPrice(total)}</span>
-      </div>
-      <div className="summary-row summary-row--muted">
-        <span>Доставка</span>
-        <span>рассчитывается при оформлении</span>
-      </div>
       <div className="summary-total">
         <span>К оплате</span>
         <strong>{formatPrice(total)}</strong>

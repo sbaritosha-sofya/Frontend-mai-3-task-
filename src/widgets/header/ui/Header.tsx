@@ -1,11 +1,14 @@
 import { Link, NavLink } from "react-router-dom";
 import favicon from "../../../shared/assets/favicon.svg";
+import { useCart } from "../../../entities/cart";
 import "./Header.css";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? "is-active" : undefined;
 
 export function Header() {
+  const { count } = useCart();
+
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -26,6 +29,7 @@ export function Header() {
           </NavLink>
           <NavLink to="/cart" className={navClass}>
             Корзина
+            {count > 0 ? <span className="cart-badge">{count}</span> : null}
           </NavLink>
         </nav>
       </div>

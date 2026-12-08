@@ -5,6 +5,7 @@ import "./Cover.css";
 interface CoverProps {
   book: Book;
   size?: string;
+  number?: number;
 }
 
 const BROWN = {
@@ -13,7 +14,7 @@ const BROWN = {
   accent: "#e3c28f",
 };
 
-export function Cover({ book, size }: CoverProps) {
+export function Cover({ book, size, number }: CoverProps) {
   const className = "cover" + (size ? " " + size : "");
   const style = {
     "--c1": BROWN.from,
@@ -25,7 +26,12 @@ export function Cover({ book, size }: CoverProps) {
     <div className={className} style={style}>
       <span className="cover-spine" aria-hidden="true" />
       <span className="cover-face">
-        {book.genre ? <span className="cover-genre">{book.genre}</span> : null}
+        <span className="cover-top">
+          {!number && book.genre ? (
+            <span className="cover-genre">{book.genre}</span>
+          ) : null}
+          {number ? <span className="cover-number">{number}</span> : null}
+        </span>
         <span className="cover-title">{book.title}</span>
         <span className="cover-author">{book.author}</span>
       </span>

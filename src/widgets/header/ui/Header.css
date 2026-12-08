@@ -59,3 +59,23 @@
   .main-nav a { padding: 0.5rem 0.6rem; font-size: 0.88rem; }
   .logo-text { font-size: 1.2rem; }
 }
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 0.4rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.main-nav a.is-active .cart-badge {
+  background: #f6f1e6;
+  color: var(--brand-strong);
+}

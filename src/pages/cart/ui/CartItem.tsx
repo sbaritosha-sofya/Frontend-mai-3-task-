@@ -5,13 +5,24 @@ import { formatPrice } from "../../../shared/lib/formatPrice";
 interface CartItemProps {
   book: Book;
   qty: number;
+  number: number;
+  onIncrease: () => void;
+  onDecrease: () => void;
+  onRemove: () => void;
 }
 
-export function CartItem({ book, qty }: CartItemProps) {
+export function CartItem({
+  book,
+  qty,
+  number,
+  onIncrease,
+  onDecrease,
+  onRemove,
+}: CartItemProps) {
   return (
     <div className="cart-item">
       <div className="cart-item-cover">
-        <Cover book={book} size="cover--sm" />
+        <Cover book={book} size="cover--sm" number={number} />
       </div>
       <div className="cart-item-info">
         <h3 className="cart-item-title">{book.title}</h3>
@@ -19,16 +30,20 @@ export function CartItem({ book, qty }: CartItemProps) {
         <span className="cart-item-price">{formatPrice(book.price)}</span>
       </div>
       <div className="qty qty--sm" role="group" aria-label="Количество">
-        <button type="button" aria-label="Меньше">
+        <button type="button" onClick={onDecrease} aria-label="Меньше">
           &minus;
         </button>
         <span className="qty-value">{qty}</span>
-        <button type="button" aria-label="Больше">
+        <button type="button" onClick={onIncrease} aria-label="Больше">
           +
         </button>
       </div>
-      <div className="cart-item-total">{formatPrice(book.price * qty)}</div>
-      <button className="cart-item-remove" type="button" aria-label="Удалить">
+      <button
+        className="cart-item-remove"
+        type="button"
+        onClick={onRemove}
+        aria-label="Удалить"
+      >
         &times;
       </button>
     </div>
