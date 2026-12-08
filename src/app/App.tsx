@@ -6,6 +6,7 @@ import { CatalogPage } from "../pages/catalog";
 import { CartPage } from "../pages/cart";
 import { CheckoutPage } from "../pages/checkout";
 import { OrderSuccessPage } from "../pages/order-success";
+import { OrdersPage } from "../pages/orders";
 import { NotFoundPage } from "../pages/not-found";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
             <Route path="/cart" element={<CartPage />} />
             <Route path="/order-creation" element={<CheckoutPage />} />
             <Route path="/order/:id" element={<OrderSuccessPage />} />
+            <Route path="/orders" element={<OrdersPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

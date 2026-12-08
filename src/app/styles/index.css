@@ -137,3 +137,21 @@ main#app {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+.summary-title .form-block-icon {
+  transform: translateY(-0.09em);
+}
+
+.form-block-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  border-radius: 9px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}

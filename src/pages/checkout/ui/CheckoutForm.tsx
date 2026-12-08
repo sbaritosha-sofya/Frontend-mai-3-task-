@@ -28,7 +28,14 @@ export function CheckoutForm({ checkout }: CheckoutFormProps) {
       />
 
       <div className="form-block">
-        <h3 className="form-block-title">Комментарий к заказу</h3>
+        <h3 className="form-block-title">
+          <span className="form-block-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 11.5a7.5 7.5 0 0 1-11 6.7L4.5 19.5l1.3-4.1A7.5 7.5 0 1 1 20 11.5Z" />
+            </svg>
+          </span>
+          Комментарий к заказу
+        </h3>
         <div className="field">
           <textarea
             rows={3}

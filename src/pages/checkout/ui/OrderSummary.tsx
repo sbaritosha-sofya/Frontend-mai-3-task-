@@ -20,7 +20,15 @@ export function OrderSummary({
 }: OrderSummaryProps) {
   return (
     <aside className="summary-card">
-      <h2>Ваш заказ</h2>
+      <h2 className="summary-title">
+        <span className="form-block-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 8.5h12L19 20H5L6 8.5Z" />
+            <path d="M9 8.5a3 3 0 0 1 6 0" />
+          </svg>
+        </span>
+        Ваш заказ
+      </h2>
       <ul className="mini-items">
         {items.map(({ book, qty }) => (
           <li className="mini-item" key={book.id}>

@@ -19,7 +19,17 @@ export function DeliveryOptions({
 }: DeliveryOptionsProps) {
   return (
     <div className="form-block">
-      <h3 className="form-block-title">Доставка</h3>
+      <h3 className="form-block-title">
+        <span className="form-block-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2.5" y="6" width="11" height="8.5" rx="1" />
+            <path d="M13.5 9.5H18l3 3v2h-7.5" />
+            <circle cx="6.5" cy="17.5" r="1.7" />
+            <circle cx="17" cy="17.5" r="1.7" />
+          </svg>
+        </span>
+        Доставка
+      </h3>
       <div className="radio-grid">
         {Object.entries(DELIVERY).map(([key, option]) => (
           <label className="radio-card" key={key}>

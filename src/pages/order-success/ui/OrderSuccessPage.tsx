@@ -1,6 +1,6 @@
 import "./OrderSuccessPage.css";
 import { Link, useParams } from "react-router-dom";
-import { getOrder } from "../../../entities/order";
+import { getOrder, isOrderPaid } from "../../../entities/order";
 
 export function OrderSuccessPage() {
   const { id } = useParams<{ id: string }>();
@@ -13,7 +13,7 @@ export function OrderSuccessPage() {
           <h1>Заказ не найден</h1>
           <p className="muted">Возможно, ссылка устарела.</p>
           <Link className="btn btn-primary" to="/">
-            В каталог
+            Перейти в каталог
           </Link>
         </div>
       </section>
@@ -31,12 +31,18 @@ export function OrderSuccessPage() {
           <p className="muted">
             Статус заказа: <strong>{order.status}</strong>
           </p>
+          <p className="muted">
+            Оплата:{" "}
+            <strong>{isOrderPaid(order) ? "Оплачен" : "Не оплачен"}</strong>
+          </p>
         </div>
         <div className="order-success-actions">
           <Link className="btn btn-primary" to="/">
-            В каталог
+            Перейти в каталог
           </Link>
-          <span className="btn btn-static">История заказов</span>
+          <Link className="btn" to="/orders">
+            История заказов
+          </Link>
         </div>
       </div>
     </section>

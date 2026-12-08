@@ -12,7 +12,15 @@ interface RecipientFieldsProps {
 export function RecipientFields({ form, errors, onChange }: RecipientFieldsProps) {
   return (
     <div className="form-block">
-      <h3 className="form-block-title">Данные получателя</h3>
+      <h3 className="form-block-title">
+        <span className="form-block-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6" />
+          </svg>
+        </span>
+        Данные получателя
+      </h3>
       <div className="form-grid">
         <div className="field">
           <label htmlFor="f-name">Имя <span className="required">*</span></label>

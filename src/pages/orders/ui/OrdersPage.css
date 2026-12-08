@@ -1,0 +1,158 @@
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.order-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.order-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--brand), var(--brand-strong));
+}
+.order-card-ident {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.order-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.order-card-id {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.order-card-date {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.order-card-status,
+.order-card-pay {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.order-card-status {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.order-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.order-card-total strong {
+  font-size: 1.05rem;
+}
+
+.orders-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 3rem 1.5rem;
+  margin-top: 1.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+}
+.orders-empty h2 {
+  margin: 0;
+}
+.orders-empty .muted {
+  margin: 0 0 0.8rem;
+}
+
+.order-recipient {
+  margin: 0;
+  padding: 0.7rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.order-recipient > div {
+  display: flex;
+  gap: 0.5rem;
+}
+.order-recipient dt {
+  color: var(--muted);
+  font-size: 0.84rem;
+  min-width: 100px;
+}
+.order-recipient dd {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.order-card-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+}
+.order-card-pay.is-paid {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+.order-card-pay.is-unpaid {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.order-card .mini-items {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: none;
+}
+
+.order-delivery-cost {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}

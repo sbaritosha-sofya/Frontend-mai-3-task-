@@ -31,6 +31,9 @@ export function Header() {
             Корзина
             {count > 0 ? <span className="cart-badge">{count}</span> : null}
           </NavLink>
+          <NavLink to="/orders" className={navClass}>
+            Заказы
+          </NavLink>
         </nav>
       </div>
     </header>
