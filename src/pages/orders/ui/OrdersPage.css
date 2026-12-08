@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, var(--brand), var(--brand-strong));
+  background: linear-gradient(180deg, #6f4a2c, #3f2a1a);
 }
 .order-card-ident {
   display: flex;
