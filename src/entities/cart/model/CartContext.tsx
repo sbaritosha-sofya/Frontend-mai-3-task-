@@ -41,7 +41,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
     } catch {
-      /* localStorage может быть недоступен — работаем в памяти */
     }
   }, [cart]);
 

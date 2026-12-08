@@ -1,5 +1,3 @@
-/* Глобальные стили: токены, сброс, типографика, кнопки. */
-
 :root {
   --bg: #f5efe3;
   --bg-soft: #efe7d7;
@@ -91,8 +89,6 @@ main#app {
   padding-block: 2rem 3rem;
   outline: none;
 }
-
-/* ---------- Кнопки ---------- */
 
 .btn {
   display: inline-flex;
