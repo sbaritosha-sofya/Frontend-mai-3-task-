@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { formatPrice } from "../../../shared/lib/formatPrice";
 
 interface CartSummaryProps {
@@ -17,9 +18,9 @@ export function CartSummary({ count, total }: CartSummaryProps) {
         <span>К оплате</span>
         <strong>{formatPrice(total)}</strong>
       </div>
-      <button className="btn btn-primary btn-block" type="button">
+      <Link className="btn btn-primary btn-block" to="/order-creation">
         Оформить заказ
-      </button>
+      </Link>
     </aside>
   );
 }

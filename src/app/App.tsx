@@ -4,6 +4,8 @@ import { Header } from "../widgets/header";
 import { Footer } from "../widgets/footer";
 import { CatalogPage } from "../pages/catalog";
 import { CartPage } from "../pages/cart";
+import { CheckoutPage } from "../pages/checkout";
+import { OrderSuccessPage } from "../pages/order-success";
 import { NotFoundPage } from "../pages/not-found";
 
 export default function App() {
@@ -15,6 +17,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<CatalogPage />} />
             <Route path="/cart" element={<CartPage />} />
+            <Route path="/order-creation" element={<CheckoutPage />} />
+            <Route path="/order/:id" element={<OrderSuccessPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
