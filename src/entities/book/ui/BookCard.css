@@ -1,0 +1,90 @@
+/* ---------- Карточка книги ---------- */
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 465px;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--line-strong);
+}
+.book-card-cover {
+  display: block;
+  flex: none;
+  height: 280px;
+  min-height: 0;
+}
+.book-card-cover .cover {
+  height: 100%;
+  aspect-ratio: auto;
+  transition: transform 0.25s ease;
+}
+.book-card:hover .cover { transform: scale(1.015) rotate(-0.4deg); }
+
+.book-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.3rem;
+  padding: 0 0.25rem;
+}
+.book-genre {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.book-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+.book-card-author {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.book-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.price {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.btn-add {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.82rem;
+  background: var(--brand-soft);
+  border-color: transparent;
+  color: var(--brand-strong);
+}
+.btn-add:hover {
+  background: var(--brand);
+  color: #f6f1e6;
+  border-color: var(--brand);
+}
+
+@media (max-width: 560px) {
+  .book-card { height: 425px; padding: 0.55rem; }
+  .book-card-cover { height: 210px; }
+  .book-card-title { font-size: 0.98rem; }
+}

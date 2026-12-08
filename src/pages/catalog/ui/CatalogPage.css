@@ -1,0 +1,22 @@
+/* ---------- Страница каталога ---------- */
+
+.catalog-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+.catalog-hero h1 { margin-bottom: 0.3rem; }
+.catalog-hero .muted { max-width: 46ch; margin: 0; }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1.6rem 1.4rem;
+}
+
+@media (max-width: 560px) {
+  .book-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 1.1rem 0.9rem; }
+}
