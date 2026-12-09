@@ -30,7 +30,16 @@ export function CartPage() {
   }
 
   const count = items.reduce((sum, item) => sum + item.qty, 0);
-  const total = items.reduce((sum, item) => sum + item.book.price * item.qty, 0);
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.book.price * item.qty,
+    0
+  );
+  const fullPrice = items.reduce(
+    (sum, item) => sum + (item.book.oldPrice ?? item.book.price) * item.qty,
+    0
+  );
+  const discount = fullPrice - subtotal;
+  const hasUnavailable = items.some((item) => !item.book.inStock);
 
   return (
     <section className="page">
@@ -65,7 +74,13 @@ export function CartPage() {
             />
           ))}
         </div>
-        <CartSummary count={count} total={total} />
+        <CartSummary
+          count={count}
+          fullPrice={fullPrice}
+          discount={discount}
+          total={subtotal}
+          hasUnavailable={hasUnavailable}
+        />
       </div>
     </section>
   );

@@ -2,10 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./ProductPage.css";
 import { books, Cover } from "../../../entities/book";
-import { useCart } from "../../../entities/cart";
+import { MAX_QTY, useCart } from "../../../entities/cart";
 import { formatPrice } from "../../../shared/lib/formatPrice";
-
-const MAX_QTY = 10;
 
 export function ProductPage() {
   const { id } = useParams<{ id: string }>();

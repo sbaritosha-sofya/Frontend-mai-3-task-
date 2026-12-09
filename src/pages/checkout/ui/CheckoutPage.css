@@ -178,6 +178,17 @@
 .checkout-empty .muted {
   margin: 0 0 0.8rem;
 }
+.checkout-unavailable-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.checkout-unavailable-list li {
+  padding: 0.15rem 0;
+}
 
 @media (max-width: 900px) {
   .checkout-layout {

@@ -3,10 +3,19 @@ import { formatPrice } from "../../../shared/lib/formatPrice";
 
 interface CartSummaryProps {
   count: number;
+  fullPrice: number;
+  discount: number;
   total: number;
+  hasUnavailable: boolean;
 }
 
-export function CartSummary({ count, total }: CartSummaryProps) {
+export function CartSummary({
+  count,
+  fullPrice,
+  discount,
+  total,
+  hasUnavailable,
+}: CartSummaryProps) {
   return (
     <aside className="summary-card">
       <h2 className="summary-title">
@@ -22,13 +31,33 @@ export function CartSummary({ count, total }: CartSummaryProps) {
         <span>Товаров</span>
         <span>{count} шт.</span>
       </div>
+      <div className="summary-row">
+        <span>Сумма без скидки</span>
+        <span>{formatPrice(fullPrice)}</span>
+      </div>
+      <div className="summary-row">
+        <span>Скидка</span>
+        <span>{discount > 0 ? `−${formatPrice(discount)}` : formatPrice(0)}</span>
+      </div>
       <div className="summary-total">
         <span>К оплате</span>
         <strong>{formatPrice(total)}</strong>
       </div>
-      <Link className="btn btn-primary btn-block" to="/order-creation">
-        Оформить заказ
-      </Link>
+      {hasUnavailable ? (
+        <>
+          <button type="button" className="btn btn-primary btn-block" disabled>
+            Оформить заказ
+          </button>
+          <p className="summary-warning">
+            Уберите из корзины книги, которых нет в наличии, чтобы оформить
+            заказ.
+          </p>
+        </>
+      ) : (
+        <Link className="btn btn-primary btn-block" to="/order-creation">
+          Оформить заказ
+        </Link>
+      )}
     </aside>
   );
 }

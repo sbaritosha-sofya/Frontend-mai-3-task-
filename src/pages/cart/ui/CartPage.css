@@ -14,7 +14,7 @@
 
 .cart-item {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr) auto auto;
+  grid-template-columns: 62px minmax(0, 1fr) auto auto auto;
   align-items: center;
   gap: 0.9rem;
   padding: 0.85rem;
@@ -22,6 +22,10 @@
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
+}
+
+.cart-item.is-out .cart-item-cover {
+  opacity: 0.55;
 }
 
 .cart-item-cover { display: block; }
@@ -38,11 +42,21 @@
   line-height: 1.25;
 }
 .cart-item-author { margin: 0; }
-.cart-item-price {
+.cart-item-unit {
   margin-top: 0.15rem;
-  font-weight: 600;
   font-size: 0.86rem;
   color: var(--muted);
+}
+.cart-item-out {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--danger);
+}
+.cart-item-sum {
+  font-weight: 700;
+  font-size: 0.98rem;
+  white-space: nowrap;
 }
 
 .cart-item-remove {
@@ -78,6 +92,11 @@
   transition: background 0.15s ease;
 }
 .qty button:hover { background: var(--bg-soft); }
+.qty button:disabled {
+  color: var(--line-strong);
+  cursor: not-allowed;
+}
+.qty button:disabled:hover { background: transparent; }
 .qty-value {
   display: inline-flex;
   align-items: center;
@@ -125,6 +144,19 @@
   color: var(--ink);
 }
 .summary-card .btn-block { margin-top: 0.2rem; }
+.summary-card .btn:disabled {
+  background: var(--line-strong);
+  border-color: var(--line-strong);
+  color: var(--surface);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.summary-warning {
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--danger);
+}
 
 @media (max-width: 900px) {
   .cart-layout { grid-template-columns: 1fr; }
@@ -137,12 +169,13 @@
     grid-template-columns: 56px minmax(0, 1fr) auto;
     grid-template-areas:
       "cover info remove"
-      "cover qty .";
+      "cover qty sum";
     row-gap: 0.5rem;
   }
   .cart-item-cover { grid-area: cover; }
   .cart-item-info { grid-area: info; }
   .cart-item .qty { grid-area: qty; justify-self: start; }
+  .cart-item-sum { grid-area: sum; justify-self: end; }
   .cart-item-remove { grid-area: remove; justify-self: end; }
 }
 

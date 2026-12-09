@@ -5,6 +5,8 @@ type CartState = Record<string, number>;
 
 const STORAGE_KEY = "literatoria.cart.v1";
 
+export const MAX_QTY = 10;
+
 interface CartContextValue {
   cart: CartState;
   count: number;
@@ -26,7 +28,7 @@ function loadCart(): CartState {
     const clean: CartState = {};
     Object.entries(parsed).forEach(([id, value]) => {
       const qty = Math.floor(Number(value));
-      if (qty > 0) clean[id] = Math.min(qty, 99);
+      if (qty > 0) clean[id] = Math.min(qty, MAX_QTY);
     });
     return clean;
   } catch {
@@ -53,13 +55,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       addToCart: (bookId, qty = 1) =>
         setCart((prev) => ({
           ...prev,
-          [bookId]: Math.min((prev[bookId] ?? 0) + qty, 99),
+          [bookId]: Math.min((prev[bookId] ?? 0) + qty, MAX_QTY),
         })),
       setQuantity: (bookId, qty) =>
         setCart((prev) => {
           const next = { ...prev };
           if (qty <= 0) delete next[bookId];
-          else next[bookId] = Math.min(qty, 99);
+          else next[bookId] = Math.min(qty, MAX_QTY);
           return next;
         }),
       removeFromCart: (bookId) =>
