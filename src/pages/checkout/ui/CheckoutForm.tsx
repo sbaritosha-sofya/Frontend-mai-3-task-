@@ -18,9 +18,11 @@ export function CheckoutForm({ checkout }: CheckoutFormProps) {
       <DeliveryOptions
         delivery={checkout.delivery}
         onDeliveryChange={checkout.setDelivery}
+        city={checkout.form.city}
+        onCityChange={checkout.update("city")}
         address={checkout.form.address}
         onAddressChange={checkout.update("address")}
-        error={checkout.errors.address}
+        errors={checkout.errors}
       />
       <PaymentOptions
         payment={checkout.payment}
@@ -39,10 +41,15 @@ export function CheckoutForm({ checkout }: CheckoutFormProps) {
         <div className="field">
           <textarea
             rows={3}
+            maxLength={300}
             placeholder="Необязательно"
             value={checkout.form.comment}
             onChange={checkout.update("comment")}
+            className={checkout.errors.comment ? "is-invalid" : undefined}
           />
+          {checkout.errors.comment ? (
+            <span className="field-error">{checkout.errors.comment}</span>
+          ) : null}
         </div>
       </div>
     </form>

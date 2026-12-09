@@ -6,14 +6,14 @@ import { useCart } from "../../../entities/cart";
 import { DELIVERY } from "../../../entities/order";
 import { EMPTY_FORM } from "./checkoutTypes";
 import type { CheckoutFormState } from "./checkoutTypes";
-import { validateCheckout } from "./validateCheckout";
+import { normalizePhone, validateCheckout } from "./validateCheckout";
 import { placeOrder } from "./placeOrder";
 
 export function useCheckout() {
   const { cart, clearCart } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState<CheckoutFormState>(EMPTY_FORM);
-  const [delivery, setDelivery] = useState("courier");
+  const [delivery, setDelivery] = useState("delivery");
   const [payment, setPayment] = useState("card");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -39,12 +39,37 @@ export function useCheckout() {
       });
     };
 
+  function changeDelivery(value: string) {
+    setDelivery(value);
+    if (value === "pickup") {
+      setErrors((prev) => {
+        if (!prev.city && !prev.address) return prev;
+        const next = { ...prev };
+        delete next.city;
+        delete next.address;
+        return next;
+      });
+    }
+  }
+
   function submitOrder() {
+    if (!items.length) return;
+    if (items.some((item) => !item.book.inStock)) return;
+
     const next = validateCheckout(form, delivery);
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    const id = placeOrder({ form, delivery, payment, items, subtotal });
+    const phone = normalizePhone(form.phone);
+    if (!phone) return;
+
+    const id = placeOrder({
+      form: { ...form, phone },
+      delivery,
+      payment,
+      items,
+      subtotal,
+    });
     clearCart();
     navigate(`/order/${id}`);
   }
@@ -58,7 +83,7 @@ export function useCheckout() {
     form,
     update,
     delivery,
-    setDelivery,
+    setDelivery: changeDelivery,
     payment,
     setPayment,
     errors,

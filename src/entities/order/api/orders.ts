@@ -19,8 +19,10 @@ function isCustomer(value: unknown): value is OrderCustomer {
   return (
     isString(value.name) &&
     isString(value.phone) &&
-    isString(value.address) &&
-    isString(value.comment)
+    isString(value.comment) &&
+    (value.email === undefined || isString(value.email)) &&
+    (value.city === undefined || isString(value.city)) &&
+    (value.address === undefined || isString(value.address))
   );
 }
 

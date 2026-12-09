@@ -30,10 +30,28 @@ export function RecipientFields({ form, errors, onChange }: RecipientFieldsProps
             placeholder="Иван Петров"
             value={form.name}
             onChange={onChange("name")}
+            maxLength={60}
+            autoComplete="name"
             className={errors.name ? "is-invalid" : undefined}
           />
+          {errors.name ? <span className="field-error">{errors.name}</span> : null}
         </div>
         <div className="field">
+          <label htmlFor="f-email">Email <span className="required">*</span></label>
+          <input
+            id="f-email"
+            type="email"
+            placeholder="you@example.com"
+            value={form.email}
+            onChange={onChange("email")}
+            autoComplete="email"
+            className={errors.email ? "is-invalid" : undefined}
+          />
+          {errors.email ? (
+            <span className="field-error">{errors.email}</span>
+          ) : null}
+        </div>
+        <div className="field field--full">
           <label htmlFor="f-phone">Телефон <span className="required">*</span></label>
           <input
             id="f-phone"
@@ -41,8 +59,12 @@ export function RecipientFields({ form, errors, onChange }: RecipientFieldsProps
             placeholder="+7 900 000-00-00"
             value={form.phone}
             onChange={onChange("phone")}
+            autoComplete="tel"
             className={errors.phone ? "is-invalid" : undefined}
           />
+          {errors.phone ? (
+            <span className="field-error">{errors.phone}</span>
+          ) : null}
         </div>
       </div>
     </div>

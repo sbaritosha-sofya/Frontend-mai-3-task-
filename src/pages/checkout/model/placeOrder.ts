@@ -20,13 +20,21 @@ export function placeOrder(input: PlaceOrderInput): string {
     qty,
   }));
 
+  const customer = {
+    name: input.form.name.trim(),
+    email: input.form.email.trim(),
+    phone: input.form.phone.trim(),
+    comment: input.form.comment.trim(),
+    ...(input.delivery !== "pickup"
+      ? {
+          city: input.form.city.trim(),
+          address: input.form.address.trim(),
+        }
+      : {}),
+  };
+
   const order = createOrder({
-    customer: {
-      name: input.form.name.trim(),
-      phone: input.form.phone.trim(),
-      address: input.form.address.trim(),
-      comment: input.form.comment.trim(),
-    },
+    customer,
     deliveryType: input.delivery,
     paymentType: input.payment,
     items,

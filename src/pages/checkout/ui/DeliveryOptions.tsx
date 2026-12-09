@@ -5,17 +5,21 @@ import { formatPrice } from "../../../shared/lib/formatPrice";
 interface DeliveryOptionsProps {
   delivery: string;
   onDeliveryChange: (value: string) => void;
+  city: string;
+  onCityChange: (event: ChangeEvent<HTMLInputElement>) => void;
   address: string;
   onAddressChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  error?: string;
+  errors: Record<string, string>;
 }
 
 export function DeliveryOptions({
   delivery,
   onDeliveryChange,
+  city,
+  onCityChange,
   address,
   onAddressChange,
-  error,
+  errors,
 }: DeliveryOptionsProps) {
   return (
     <div className="form-block">
@@ -28,7 +32,7 @@ export function DeliveryOptions({
             <circle cx="17" cy="17.5" r="1.7" />
           </svg>
         </span>
-        Доставка
+        Способ получения
       </h3>
       <div className="radio-grid">
         {Object.entries(DELIVERY).map(([key, option]) => (
@@ -50,16 +54,37 @@ export function DeliveryOptions({
         ))}
       </div>
       {delivery !== "pickup" ? (
-        <div className="field">
-          <label htmlFor="f-address">Адрес доставки <span className="required">*</span></label>
-          <input
-            id="f-address"
-            type="text"
-            placeholder="Город, улица, дом, квартира"
-            value={address}
-            onChange={onAddressChange}
-            className={error ? "is-invalid" : undefined}
-          />
+        <div className="form-grid delivery-address">
+          <div className="field">
+            <label htmlFor="f-city">Город <span className="required">*</span></label>
+            <input
+              id="f-city"
+              type="text"
+              placeholder="Москва"
+              value={city}
+              onChange={onCityChange}
+              autoComplete="address-level2"
+              className={errors.city ? "is-invalid" : undefined}
+            />
+            {errors.city ? (
+              <span className="field-error">{errors.city}</span>
+            ) : null}
+          </div>
+          <div className="field">
+            <label htmlFor="f-address">Адрес <span className="required">*</span></label>
+            <input
+              id="f-address"
+              type="text"
+              placeholder="Улица, дом, квартира"
+              value={address}
+              onChange={onAddressChange}
+              autoComplete="street-address"
+              className={errors.address ? "is-invalid" : undefined}
+            />
+            {errors.address ? (
+              <span className="field-error">{errors.address}</span>
+            ) : null}
+          </div>
         </div>
       ) : null}
     </div>

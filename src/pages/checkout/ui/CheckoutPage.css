@@ -31,6 +31,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
 }
+.form-grid .field--full {
+  grid-column: 1 / -1;
+}
 
 .field {
   display: flex;
@@ -81,14 +84,23 @@
   font-size: 0.78rem;
   color: var(--muted);
 }
+.field-error {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--danger);
+}
 
 .radio-grid + .field {
   margin-top: 0.9rem;
 }
+.delivery-address {
+  margin-top: 0.9rem;
+  grid-template-columns: 1fr 2fr;
+}
 
 .radio-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
 }
 .radio-grid--inline {
@@ -188,6 +200,20 @@
 }
 .checkout-unavailable-list li {
   padding: 0.15rem 0;
+}
+
+.summary-card .btn:disabled {
+  background: var(--line-strong);
+  border-color: var(--line-strong);
+  color: var(--surface);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.summary-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--danger);
 }
 
 @media (max-width: 900px) {

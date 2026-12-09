@@ -1,7 +1,9 @@
 export interface OrderCustomer {
   name: string;
+  email?: string;
   phone: string;
-  address: string;
+  city?: string;
+  address?: string;
   comment: string;
 }
 

@@ -8,9 +8,8 @@ export interface PaymentOption {
 }
 
 export const DELIVERY: Record<string, DeliveryOption> = {
-  courier: { label: "Курьером по городу", cost: 300 },
   pickup: { label: "Самовывоз из магазина", cost: 0 },
-  post: { label: "Почтой России", cost: 200 },
+  delivery: { label: "Доставка", cost: 300 },
 };
 
 export const PAYMENT: Record<string, PaymentOption> = {

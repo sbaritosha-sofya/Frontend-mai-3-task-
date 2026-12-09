@@ -88,6 +88,18 @@ export function OrdersPage() {
                 <dt>Телефон</dt>
                 <dd>{order.customer.phone || "—"}</dd>
               </div>
+              {order.customer.email ? (
+                <div>
+                  <dt>Email</dt>
+                  <dd>{order.customer.email}</dd>
+                </div>
+              ) : null}
+              {order.customer.city ? (
+                <div>
+                  <dt>Город</dt>
+                  <dd>{order.customer.city}</dd>
+                </div>
+              ) : null}
               {order.customer.address ? (
                 <div>
                   <dt>Адрес</dt>

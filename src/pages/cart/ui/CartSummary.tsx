@@ -54,7 +54,7 @@ export function CartSummary({
           </p>
         </>
       ) : (
-        <Link className="btn btn-primary btn-block" to="/order-creation">
+        <Link className="btn btn-primary btn-block" to="/checkout">
           Оформить заказ
         </Link>
       )}

@@ -8,6 +8,8 @@ interface OrderSummaryProps {
   deliveryCost: number;
   total: number;
   onOrder: () => void;
+  submitDisabled: boolean;
+  disabledReason?: string;
 }
 
 export function OrderSummary({
@@ -17,6 +19,8 @@ export function OrderSummary({
   deliveryCost,
   total,
   onOrder,
+  submitDisabled,
+  disabledReason,
 }: OrderSummaryProps) {
   return (
     <aside className="summary-card">
@@ -55,9 +59,11 @@ export function OrderSummary({
         type="button"
         className="btn btn-primary btn-block"
         onClick={onOrder}
+        disabled={submitDisabled}
       >
         Заказать
       </button>
+      {disabledReason ? <p className="summary-note">{disabledReason}</p> : null}
     </aside>
   );
 }
