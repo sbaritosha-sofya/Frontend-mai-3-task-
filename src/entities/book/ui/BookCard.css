@@ -130,6 +130,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--muted);
+  cursor: default;
 }
 .book-card.is-out .book-card-cover {
   opacity: 0.55;
