@@ -12,7 +12,7 @@
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
 Приложение откроется на http://localhost:3000.
