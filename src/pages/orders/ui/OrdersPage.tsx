@@ -136,7 +136,7 @@ export function OrdersPage() {
 
             <div className="order-card-foot">
               <span className="muted small">
-                Тип доставки: {order.delivery.label}
+                Позиций: {order.items.length} · {order.delivery.label}
               </span>
               <span className="order-card-total">
                 Итого: <strong>{formatPrice(order.total)}</strong>

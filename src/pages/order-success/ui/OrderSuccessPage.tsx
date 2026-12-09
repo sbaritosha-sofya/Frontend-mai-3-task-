@@ -23,10 +23,18 @@ export function OrderSuccessPage() {
       <section className="page">
         <div className="order-success">
           <h1>Заказ не найден</h1>
-          <p className="muted">Возможно, ссылка устарела.</p>
-          <Link className="btn btn-primary" to="/">
-            Перейти в каталог
-          </Link>
+          <p className="muted">
+            Возможно, ссылка устарела или такого заказа нет в истории текущего
+            браузера.
+          </p>
+          <div className="order-success-actions">
+            <Link className="btn btn-primary" to="/orders">
+              К истории заказов
+            </Link>
+            <Link className="btn" to="/">
+              В каталог
+            </Link>
+          </div>
         </div>
       </section>
     );
