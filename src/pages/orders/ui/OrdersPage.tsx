@@ -39,7 +39,7 @@ export function OrdersPage() {
       <h1>История заказов</h1>
       <div className="orders-list">
         {orders.map((order) => (
-          <article className="order-card" key={order.id}>
+          <Link className="order-card" key={order.id} to={`/order/${order.id}`}>
             <header className="order-card-head">
               <div className="order-card-ident">
                 <span className="order-card-icon" aria-hidden="true">
@@ -142,7 +142,7 @@ export function OrdersPage() {
                 Итого: <strong>{formatPrice(order.total)}</strong>
               </span>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

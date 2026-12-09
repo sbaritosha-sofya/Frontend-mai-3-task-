@@ -7,12 +7,20 @@
 
 .order-card {
   position: relative;
+  display: block;
   overflow: hidden;
   padding: 1.2rem 1.4rem;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.order-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
 }
 .order-card::before {
   content: "";
@@ -51,6 +59,10 @@
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.05rem;
+  transition: color 0.15s ease;
+}
+.order-card:hover .order-card-id {
+  color: var(--brand);
 }
 .order-card-date {
   font-size: 0.82rem;
