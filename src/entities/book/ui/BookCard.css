@@ -20,6 +20,16 @@
   height: 100%;
   aspect-ratio: auto;
 }
+.book-card-cover-link {
+  display: block;
+  height: 100%;
+}
+.book-card-title a {
+  transition: color 0.15s ease;
+}
+.book-card-title a:hover {
+  color: var(--brand);
+}
 
 .book-card-body {
   display: flex;

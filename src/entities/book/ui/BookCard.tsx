@@ -1,4 +1,5 @@
 import "./BookCard.css";
+import { Link } from "react-router-dom";
 import { Cover } from "./Cover";
 import { formatPrice } from "../../../shared/lib/formatPrice";
 import type { Book } from "../model/types";
@@ -16,14 +17,23 @@ export function BookCard({ book, onAdd }: BookCardProps) {
   return (
     <article className={"book-card" + (book.inStock ? "" : " is-out")}>
       <div className="book-card-cover">
-        <Cover book={book} />
+        <Link
+          className="book-card-cover-link"
+          to={`/product/${book.id}`}
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <Cover book={book} />
+        </Link>
       </div>
       <div className="book-card-body">
         <div className="book-card-top">
           <span className="book-genre">{book.genre}</span>
           <span className="book-rating">★ {book.rating.toFixed(1)}</span>
         </div>
-        <h3 className="book-card-title">{book.title}</h3>
+        <h3 className="book-card-title">
+          <Link to={`/product/${book.id}`}>{book.title}</Link>
+        </h3>
         <p className="book-card-author">{book.author}</p>
         <div className="book-card-foot">
           <div className="price-group">
