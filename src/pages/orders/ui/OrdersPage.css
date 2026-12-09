@@ -51,6 +51,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  flex-wrap: wrap;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--line);
 }
@@ -137,6 +138,7 @@
 .order-recipient dd {
   margin: 0;
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
 .order-card-pills {
