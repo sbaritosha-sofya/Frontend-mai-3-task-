@@ -21,7 +21,11 @@ export function Select({ value, options, onChange, ariaLabel }: SelectProps) {
     if (!open) return;
 
     function onPointerDown(event: MouseEvent) {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+      if (
+        rootRef.current &&
+        event.target instanceof Node &&
+        !rootRef.current.contains(event.target)
+      ) {
         setOpen(false);
       }
     }

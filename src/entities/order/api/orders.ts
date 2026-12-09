@@ -1,13 +1,63 @@
-import type { Order } from "../model/types";
+import type { Order, OrderCustomer, OrderItem } from "../model/types";
+import { isNumber, isRecord, isString } from "../../../shared/lib/guards";
 
 const STORAGE_KEY = "literatoria.orders.v1";
+
+function isOrderItem(value: unknown): value is OrderItem {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.bookId) &&
+    isString(value.title) &&
+    isString(value.author) &&
+    isNumber(value.price) &&
+    isNumber(value.qty)
+  );
+}
+
+function isCustomer(value: unknown): value is OrderCustomer {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.name) &&
+    isString(value.phone) &&
+    isString(value.address) &&
+    isString(value.comment)
+  );
+}
+
+function isDelivery(value: unknown): value is Order["delivery"] {
+  if (!isRecord(value)) return false;
+  return isString(value.type) && isString(value.label) && isNumber(value.cost);
+}
+
+function isPayment(value: unknown): value is Order["payment"] {
+  if (!isRecord(value)) return false;
+  return isString(value.type) && isString(value.label);
+}
+
+function isOrder(value: unknown): value is Order {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.id) &&
+    isString(value.createdAt) &&
+    isCustomer(value.customer) &&
+    isDelivery(value.delivery) &&
+    isPayment(value.payment) &&
+    Array.isArray(value.items) &&
+    value.items.every(isOrderItem) &&
+    isNumber(value.subtotal) &&
+    isNumber(value.deliveryCost) &&
+    isNumber(value.total) &&
+    isString(value.status)
+  );
+}
 
 export function loadOrders(): Order[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Order[]) : [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isOrder);
   } catch {
     return [];
   }

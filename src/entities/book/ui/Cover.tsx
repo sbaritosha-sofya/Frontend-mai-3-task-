@@ -14,13 +14,19 @@ const BROWN = {
   accent: "#e3c28f",
 };
 
+type CoverStyle = CSSProperties & {
+  "--c1": string;
+  "--c2": string;
+  "--accent": string;
+};
+
 export function Cover({ book, size, number }: CoverProps) {
   const className = "cover" + (size ? " " + size : "");
-  const style = {
+  const style: CoverStyle = {
     "--c1": BROWN.from,
     "--c2": BROWN.to,
     "--accent": BROWN.accent,
-  } as CSSProperties;
+  };
 
   return (
     <div className={className} style={style}>
