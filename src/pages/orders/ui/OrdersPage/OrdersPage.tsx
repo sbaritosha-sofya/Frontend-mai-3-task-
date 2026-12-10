@@ -1,25 +1,13 @@
 import "./OrdersPage.css";
 import { Link } from "react-router-dom";
-import { isOrderPaid, loadOrders } from "../../../../entities/order";
+import { formatDate } from "../../../../shared/lib/formatDate";
 import { formatPrice } from "../../../../shared/lib/formatPrice";
-import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
-
-function formatDate(iso: string): string {
-  try {
-    return new Intl.DateTimeFormat("ru-RU", {
-      dateStyle: "long",
-      timeStyle: "short",
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
-}
+import { useOrders } from "../../model/useOrders";
 
 export function OrdersPage() {
-  const orders = loadOrders();
-  useDocumentTitle("История заказов");
+  const { orders, isEmpty } = useOrders();
 
-  if (!orders.length) {
+  if (isEmpty) {
     return (
       <section className="page">
         <p className="eyebrow">Книжный магазин</p>
@@ -40,7 +28,7 @@ export function OrdersPage() {
       <p className="eyebrow">Книжный магазин</p>
       <h1>История заказов</h1>
       <div className="orders-list">
-        {orders.map((order) => (
+        {orders.map(({ order, paid }) => (
           <Link className="order-card" key={order.id} to={`/order/${order.id}`}>
             <header className="order-card-head">
               <div className="order-card-ident">
@@ -71,12 +59,9 @@ export function OrdersPage() {
               <div className="order-card-pills">
                 <span className="order-card-status">{order.status}</span>
                 <span
-                  className={
-                    "order-card-pay " +
-                    (isOrderPaid(order) ? "is-paid" : "is-unpaid")
-                  }
+                  className={"order-card-pay " + (paid ? "is-paid" : "is-unpaid")}
                 >
-                  {isOrderPaid(order) ? "Оплачен" : "Не оплачен"}
+                  {paid ? "Оплачен" : "Не оплачен"}
                 </span>
               </div>
             </header>

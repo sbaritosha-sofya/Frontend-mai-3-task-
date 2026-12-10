@@ -1,25 +1,13 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./ProductPage.css";
-import { books, Cover, getDiscountPercent } from "../../../../entities/book";
-import { MAX_QTY, useCart } from "../../../../entities/cart";
+import { Cover } from "../../../../entities/book";
 import { formatPrice } from "../../../../shared/lib/formatPrice";
-import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
 import { EmptyState } from "../../../../shared/ui/EmptyState/EmptyState";
+import { useProduct } from "../../model/useProduct";
 
 export function ProductPage() {
-  const { id } = useParams<{ id: string }>();
-  const { addToCart } = useCart();
-  const [qty, setQty] = useState(1);
-  const [addedQty, setAddedQty] = useState<number | null>(null);
-
-  useEffect(() => {
-    setQty(1);
-    setAddedQty(null);
-  }, [id]);
-
-  const book = id ? books.find((item) => item.id === id) : undefined;
-  useDocumentTitle(book ? book.title : "Товар не найден");
+  const { book, qty, addedQty, discount, maxQty, decrease, increase, handleAdd } =
+    useProduct();
 
   if (!book) {
     return (
@@ -34,23 +22,6 @@ export function ProductPage() {
         </EmptyState>
       </section>
     );
-  }
-
-  const discount = getDiscountPercent(book.price, book.oldPrice);
-
-  const decrease = () => {
-    setQty((value) => Math.max(1, value - 1));
-    setAddedQty(null);
-  };
-  const increase = () => {
-    setQty((value) => Math.min(MAX_QTY, value + 1));
-    setAddedQty(null);
-  };
-
-  function handleAdd() {
-    if (!book?.inStock) return;
-    addToCart(book.id, qty);
-    setAddedQty(qty);
   }
 
   return (
@@ -120,7 +91,7 @@ export function ProductPage() {
                 <button
                   type="button"
                   onClick={increase}
-                  disabled={qty >= MAX_QTY}
+                  disabled={qty >= maxQty}
                   aria-label="Увеличить количество"
                   title="Увеличить количество"
                 >

@@ -1,21 +1,25 @@
 import "./CartPage.css";
 import { Link } from "react-router-dom";
-import { books } from "../../../../entities/book";
-import { computeCartTotals, useCart } from "../../../../entities/cart";
-import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
+import { useCartPage } from "../../model/useCartPage";
 import { CartItem } from "../CartItem";
 import { CartSummary } from "../CartSummary";
 
 export function CartPage() {
-  const { cart, setQuantity, removeFromCart, clearCart } = useCart();
-  useDocumentTitle("Корзина");
+  const {
+    items,
+    count,
+    subtotal,
+    fullPrice,
+    discount,
+    hasUnavailable,
+    isEmpty,
+    clearCart,
+    removeFromCart,
+    increase,
+    decrease,
+  } = useCartPage();
 
-  const items = Object.keys(cart).flatMap((id) => {
-    const book = books.find((item) => item.id === id);
-    return book ? [{ book, qty: cart[id] }] : [];
-  });
-
-  if (!items.length) {
+  if (isEmpty) {
     return (
       <section className="page">
         <p className="eyebrow">Книжный магазин</p>
@@ -30,9 +34,6 @@ export function CartPage() {
       </section>
     );
   }
-
-  const { count, subtotal, fullPrice, discount } = computeCartTotals(items);
-  const hasUnavailable = items.some((item) => !item.book.inStock);
 
   return (
     <section className="page">
@@ -62,8 +63,8 @@ export function CartPage() {
               book={book}
               qty={qty}
               number={index + 1}
-              onIncrease={() => setQuantity(book.id, qty + 1)}
-              onDecrease={() => setQuantity(book.id, qty - 1)}
+              onIncrease={() => increase(book.id, qty)}
+              onDecrease={() => decrease(book.id, qty)}
               onRemove={() => removeFromCart(book.id)}
             />
           ))}

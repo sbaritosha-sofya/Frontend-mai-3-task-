@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState } from "react";
 import "./Select.css";
+import type { SelectOption } from "./types";
+import { useSelect } from "./useSelect";
 
-export interface SelectOption {
-  value: string;
-  label: string;
-}
+export type { SelectOption } from "./types";
 
 interface SelectProps {
   value: string;
@@ -14,34 +12,11 @@ interface SelectProps {
 }
 
 export function Select({ value, options, onChange, ariaLabel }: SelectProps) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    function onPointerDown(event: MouseEvent) {
-      if (
-        rootRef.current &&
-        event.target instanceof Node &&
-        !rootRef.current.contains(event.target)
-      ) {
-        setOpen(false);
-      }
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  const selected = options.find((option) => option.value === value);
+  const { open, rootRef, selected, toggle, choose } = useSelect(
+    value,
+    options,
+    onChange
+  );
 
   return (
     <div className="select" ref={rootRef}>
@@ -51,7 +26,7 @@ export function Select({ value, options, onChange, ariaLabel }: SelectProps) {
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={toggle}
       >
         <span>{selected ? selected.label : ""}</span>
         <svg
@@ -80,10 +55,7 @@ export function Select({ value, options, onChange, ariaLabel }: SelectProps) {
                 className={
                   "select-option" + (option.value === value ? " is-selected" : "")
                 }
-                onClick={() => {
-                  onChange(option.value);
-                  setOpen(false);
-                }}
+                onClick={() => choose(option.value)}
               >
                 {option.label}
               </button>

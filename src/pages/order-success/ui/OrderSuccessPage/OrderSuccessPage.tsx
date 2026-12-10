@@ -1,25 +1,12 @@
 import "./OrderSuccessPage.css";
-import { Link, useParams } from "react-router-dom";
-import { getOrder, isOrderPaid } from "../../../../entities/order";
+import { Link } from "react-router-dom";
+import { formatDate } from "../../../../shared/lib/formatDate";
 import { formatPrice } from "../../../../shared/lib/formatPrice";
-import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
 import { EmptyState } from "../../../../shared/ui/EmptyState/EmptyState";
-
-function formatDate(iso: string): string {
-  try {
-    return new Intl.DateTimeFormat("ru-RU", {
-      dateStyle: "long",
-      timeStyle: "short",
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
-}
+import { useOrderSuccess } from "../../model/useOrderSuccess";
 
 export function OrderSuccessPage() {
-  const { id } = useParams<{ id: string }>();
-  const order = id ? getOrder(id) : null;
-  useDocumentTitle(order ? `Заказ № ${order.id}` : "Заказ не найден");
+  const { order, paid } = useOrderSuccess();
 
   if (!order) {
     return (
@@ -38,8 +25,6 @@ export function OrderSuccessPage() {
       </section>
     );
   }
-
-  const paid = isOrderPaid(order);
 
   return (
     <section className="page">

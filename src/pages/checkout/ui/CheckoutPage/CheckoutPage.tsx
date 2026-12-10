@@ -1,21 +1,10 @@
 import "./CheckoutPage.css";
-import { useCheckout } from "../../model/useCheckout";
-import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
+import { useCheckoutPage } from "../../model/useCheckoutPage";
 import { CheckoutForm } from "../CheckoutForm";
 import { OrderSummary } from "../OrderSummary";
 
 export function CheckoutPage() {
-  const checkout = useCheckout();
-  useDocumentTitle("Оформление заказа");
-  const hasUnavailable = checkout.items.some((item) => !item.book.inStock);
-  const isEmpty = checkout.items.length === 0;
-  const submitDisabled = isEmpty || hasUnavailable;
-
-  const disabledReason = isEmpty
-    ? "Корзина пуста — добавьте книги, чтобы оформить заказ."
-    : hasUnavailable
-      ? "В корзине есть книги, которых нет в наличии. Уберите их, чтобы оформить заказ."
-      : undefined;
+  const { checkout, submitDisabled, disabledReason } = useCheckoutPage();
 
   return (
     <section className="page">
