@@ -8,14 +8,16 @@ function isBook(value: unknown): value is Book {
     isString(value.id) &&
     isString(value.title) &&
     isString(value.author) &&
-    isString(value.genre) &&
-    isNumber(value.price) &&
-    isNumber(value.year) &&
-    isNumber(value.pages) &&
     isString(value.description) &&
+    isNumber(value.price) &&
+    (value.oldPrice === null || isNumber(value.oldPrice)) &&
+    Array.isArray(value.genres) &&
+    value.genres.every(isString) &&
     isNumber(value.rating) &&
     typeof value.inStock === "boolean" &&
-    (value.oldPrice === undefined || isNumber(value.oldPrice))
+    isNumber(value.pages) &&
+    isNumber(value.year) &&
+    isString(value.cover)
   );
 }
 

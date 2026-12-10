@@ -106,24 +106,6 @@
   color: var(--ink);
 }
 
-.order-success {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.4rem;
-  width: min(560px, 100%);
-  margin: 1.2rem auto 0;
-  padding: 2.4rem 1.6rem;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-}
-.order-success p {
-  margin: 0;
-}
-
 .order-success-actions {
   display: flex;
   flex-wrap: wrap;

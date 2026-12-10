@@ -33,8 +33,14 @@ export function RecipientFields({ form, errors, onChange }: RecipientFieldsProps
             maxLength={60}
             autoComplete="name"
             className={errors.name ? "is-invalid" : undefined}
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? "f-name-error" : undefined}
           />
-          {errors.name ? <span className="field-error">{errors.name}</span> : null}
+          {errors.name ? (
+            <span className="field-error" id="f-name-error">
+              {errors.name}
+            </span>
+          ) : null}
         </div>
         <div className="field">
           <label htmlFor="f-email">Email <span className="required">*</span></label>
@@ -46,9 +52,13 @@ export function RecipientFields({ form, errors, onChange }: RecipientFieldsProps
             onChange={onChange("email")}
             autoComplete="email"
             className={errors.email ? "is-invalid" : undefined}
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? "f-email-error" : undefined}
           />
           {errors.email ? (
-            <span className="field-error">{errors.email}</span>
+            <span className="field-error" id="f-email-error">
+              {errors.email}
+            </span>
           ) : null}
         </div>
         <div className="field field--full">
@@ -61,9 +71,13 @@ export function RecipientFields({ form, errors, onChange }: RecipientFieldsProps
             onChange={onChange("phone")}
             autoComplete="tel"
             className={errors.phone ? "is-invalid" : undefined}
+            aria-invalid={errors.phone ? true : undefined}
+            aria-describedby={errors.phone ? "f-phone-error" : undefined}
           />
           {errors.phone ? (
-            <span className="field-error">{errors.phone}</span>
+            <span className="field-error" id="f-phone-error">
+              {errors.phone}
+            </span>
           ) : null}
         </div>
       </div>

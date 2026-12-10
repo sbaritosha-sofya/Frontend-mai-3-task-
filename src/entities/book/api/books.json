@@ -3,371 +3,480 @@
     "id": "master-i-margarita",
     "title": "Мастер и Маргарита",
     "author": "Михаил Булгаков",
-    "genre": "Роман",
-    "price": 890,
-    "year": 1967,
-    "pages": 480,
     "description": "Мистический роман о визите дьявола в Москву 1930-х, о любви, трусости и свободе творчества. Одна из вершин русской литературы XX века.",
+    "price": 890,
+    "oldPrice": 1160,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.8,
     "inStock": true,
-    "oldPrice": 1160
+    "pages": 480,
+    "year": 1967,
+    "cover": "#3f2a1a"
   },
   {
     "id": "prestuplenie-i-nakazanie",
     "title": "Преступление и наказание",
     "author": "Фёдор Достоевский",
-    "genre": "Роман",
-    "price": 720,
-    "year": 1866,
-    "pages": 672,
     "description": "История бывшего студента Раскольникова, решившегося на убийство ради идеи, и его долгого пути к раскаянию.",
+    "price": 720,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.6,
-    "inStock": true
+    "inStock": true,
+    "pages": 672,
+    "year": 1866,
+    "cover": "#5a3b2e"
   },
   {
     "id": "voyna-i-mir-1",
     "title": "Война и мир. Том I",
     "author": "Лев Толстой",
-    "genre": "Роман",
-    "price": 990,
-    "year": 1869,
-    "pages": 704,
     "description": "Масштабная эпопея о русском обществе эпохи Наполеоновских войн, о судьбах семей и поиске смысла жизни.",
+    "price": 990,
+    "oldPrice": 1190,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.9,
     "inStock": true,
-    "oldPrice": 1190
+    "pages": 704,
+    "year": 1869,
+    "cover": "#33463a"
   },
   {
     "id": "tihiy-don",
     "title": "Тихий Дон",
     "author": "Михаил Шолохов",
-    "genre": "Роман",
-    "price": 940,
-    "year": 1940,
-    "pages": 800,
     "description": "Эпопея о донском казачестве на переломе эпох: война, революция и трагическая судьба Григория Мелехова.",
+    "price": 940,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.4,
-    "inStock": false
+    "inStock": false,
+    "pages": 800,
+    "year": 1940,
+    "cover": "#6b3b3b"
   },
   {
     "id": "doktor-zhivago",
     "title": "Доктор Живаго",
     "author": "Борис Пастернак",
-    "genre": "Роман",
-    "price": 860,
-    "year": 1957,
-    "pages": 624,
     "description": "Роман о судьбе врача и поэта Юрия Живаго на фоне революции и Гражданской войны, о любви и стойкости духа.",
+    "price": 860,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.7,
-    "inStock": true
+    "inStock": true,
+    "pages": 624,
+    "year": 1957,
+    "cover": "#4a3b6b"
   },
   {
     "id": "my-zamyatin",
     "title": "Мы",
     "author": "Евгений Замятин",
-    "genre": "Антиутопия",
-    "price": 560,
-    "year": 1920,
-    "pages": 320,
     "description": "Классика антиутопии: мир тотального контроля, где люди живут по расписанию, а свобода — преступление.",
+    "price": 560,
+    "oldPrice": 700,
+    "genres": [
+      "Антиутопия"
+    ],
     "rating": 4.2,
     "inStock": true,
-    "oldPrice": 700
+    "pages": 320,
+    "year": 1920,
+    "cover": "#2f4557"
   },
   {
     "id": "1984",
     "title": "1984",
     "author": "Джордж Оруэлл",
-    "genre": "Антиутопия",
-    "price": 640,
-    "year": 1949,
-    "pages": 384,
     "description": "Государство, где Большой Брат следит за каждым, а правда переписана. Роман-предупреждение о природе власти.",
+    "price": 640,
+    "oldPrice": null,
+    "genres": [
+      "Антиутопия"
+    ],
     "rating": 4.8,
-    "inStock": true
+    "inStock": true,
+    "pages": 384,
+    "year": 1949,
+    "cover": "#6f4a2c"
   },
   {
     "id": "o-divnyy-novyy-mir",
     "title": "О дивный новый мир",
     "author": "Олдос Хаксли",
-    "genre": "Антиутопия",
-    "price": 610,
-    "year": 1932,
-    "pages": 352,
     "description": "Общество потребления и искусственного счастья, где человек запрограммирован с рождения. Сатира на утопию.",
+    "price": 610,
+    "oldPrice": 700,
+    "genres": [
+      "Антиутопия"
+    ],
     "rating": 4.5,
     "inStock": true,
-    "oldPrice": 700
+    "pages": 352,
+    "year": 1932,
+    "cover": "#4b5a32"
   },
   {
     "id": "solyaris",
     "title": "Солярис",
     "author": "Станислав Лем",
-    "genre": "Фантастика",
-    "price": 680,
-    "year": 1961,
-    "pages": 288,
     "description": "Учёные на орбите планеты-океана сталкиваются с разумом, который невозможно понять. Философская фантастика о контакте.",
+    "price": 680,
+    "oldPrice": null,
+    "genres": [
+      "Фантастика"
+    ],
     "rating": 4.6,
-    "inStock": false
+    "inStock": false,
+    "pages": 288,
+    "year": 1961,
+    "cover": "#5a2f3f"
   },
   {
     "id": "piknik-na-obochine",
     "title": "Пикник на обочине",
     "author": "Аркадий и Борис Стругацкие",
-    "genre": "Фантастика",
-    "price": 540,
-    "year": 1972,
-    "pages": 256,
     "description": "Сталкер отправляется в Зону за артефактами, исполняющими желания. Повесть о цене мечты и человечности.",
+    "price": 540,
+    "oldPrice": null,
+    "genres": [
+      "Фантастика"
+    ],
     "rating": 4.3,
-    "inStock": true
+    "inStock": true,
+    "pages": 256,
+    "year": 1972,
+    "cover": "#2f3f5a"
   },
   {
     "id": "garri-potter-1",
     "title": "Гарри Поттер и философский камень",
     "author": "Дж. К. Роулинг",
-    "genre": "Фэнтези",
-    "price": 980,
-    "year": 1997,
-    "pages": 432,
     "description": "Мальчик узнаёт, что он волшебник, и отправляется в Хогвартс. Начало самой популярной фэнтези-саги современности.",
+    "price": 980,
+    "oldPrice": 1320,
+    "genres": [
+      "Фэнтези"
+    ],
     "rating": 4.9,
     "inStock": true,
-    "oldPrice": 1320
+    "pages": 432,
+    "year": 1997,
+    "cover": "#3f2a1a"
   },
   {
     "id": "vlord-kolec-1",
     "title": "Братство Кольца",
     "author": "Дж. Р. Р. Толкин",
-    "genre": "Фэнтези",
-    "price": 1120,
-    "year": 1954,
-    "pages": 576,
     "description": "Хоббит Фродо получает Кольцо и отправляется в путь, чтобы уничтожить его. Первая книга «Властелина колец».",
+    "price": 1120,
+    "oldPrice": null,
+    "genres": [
+      "Фэнтези"
+    ],
     "rating": 4.7,
-    "inStock": true
+    "inStock": true,
+    "pages": 576,
+    "year": 1954,
+    "cover": "#5a3b2e"
   },
   {
     "id": "ubijstvo-v-vostochnom-ekspresse",
     "title": "Убийство в «Восточном экспрессе»",
     "author": "Агата Кристи",
-    "genre": "Детектив",
-    "price": 590,
-    "year": 1934,
-    "pages": 320,
     "description": "Эркюль Пуаро расследует убийство в поезде, застрявшем в снегу. Классический детектив с финалом-переворотом.",
+    "price": 590,
+    "oldPrice": 710,
+    "genres": [
+      "Детектив"
+    ],
     "rating": 4.5,
     "inStock": true,
-    "oldPrice": 710
+    "pages": 320,
+    "year": 1934,
+    "cover": "#33463a"
   },
   {
     "id": "sobaka-baskerviley",
     "title": "Собака Баскервилей",
     "author": "Артур Конан Дойл",
-    "genre": "Детектив",
-    "price": 560,
-    "year": 1902,
-    "pages": 256,
     "description": "Шерлок Холмс и доктор Ватсон едут на болота Дартмура, чтобы раскрыть тайну родового проклятия Баскервилей.",
+    "price": 560,
+    "oldPrice": null,
+    "genres": [
+      "Детектив"
+    ],
     "rating": 4.6,
-    "inStock": true
+    "inStock": true,
+    "pages": 256,
+    "year": 1902,
+    "cover": "#6b3b3b"
   },
   {
     "id": "malenkiy-prints",
     "title": "Маленький принц",
     "author": "Антуан де Сент-Экзюпери",
-    "genre": "Сказка",
-    "price": 490,
-    "year": 1943,
-    "pages": 112,
     "description": "Философская сказка о лётчике и маленьком принце с другой планеты. О дружбе, ответственности и зоркости сердца.",
+    "price": 490,
+    "oldPrice": null,
+    "genres": [
+      "Сказка"
+    ],
     "rating": 4.9,
-    "inStock": false
+    "inStock": false,
+    "pages": 112,
+    "year": 1943,
+    "cover": "#4a3b6b"
   },
   {
     "id": "dyuna",
     "title": "Дюна",
     "author": "Фрэнк Герберт",
-    "genre": "Фантастика",
-    "price": 1050,
-    "year": 1965,
-    "pages": 688,
     "description": "Пустынная планета Арракис, борьба за специю и судьба юного Пола Атрейдеса. Опора всей современной фантастики.",
+    "price": 1050,
+    "oldPrice": null,
+    "genres": [
+      "Фантастика"
+    ],
     "rating": 4.8,
-    "inStock": true
+    "inStock": true,
+    "pages": 688,
+    "year": 1965,
+    "cover": "#2f4557"
   },
   {
     "id": "sapiens",
     "title": "Sapiens. Краткая история человечества",
     "author": "Юваль Ной Харари",
-    "genre": "Нон-фикшн",
-    "price": 1240,
-    "year": 2011,
-    "pages": 520,
     "description": "Как Homo sapiens стал господствующим видом: от когнитивной революции до империй, денег и технологий.",
+    "price": 1240,
+    "oldPrice": 1610,
+    "genres": [
+      "Нон-фикшн"
+    ],
     "rating": 4.7,
     "inStock": true,
-    "oldPrice": 1610
+    "pages": 520,
+    "year": 2011,
+    "cover": "#6f4a2c"
   },
   {
     "id": "dumay-medlenno",
     "title": "Думай медленно… решай быстро",
     "author": "Даниэль Канеман",
-    "genre": "Нон-фикшн",
-    "price": 1180,
-    "year": 2011,
-    "pages": 656,
     "description": "Нобелевский лауреат объясняет, как две системы мышления влияют на решения, оценки и ошибки выбора.",
+    "price": 1180,
+    "oldPrice": null,
+    "genres": [
+      "Нон-фикшн"
+    ],
     "rating": 4.4,
-    "inStock": true
+    "inStock": true,
+    "pages": 656,
+    "year": 2011,
+    "cover": "#4b5a32"
   },
   {
     "id": "anna-karenina",
     "title": "Анна Каренина",
     "author": "Лев Толстой",
-    "genre": "Роман",
-    "price": 1090,
-    "year": 1877,
-    "pages": 864,
     "description": "История любви Анны Карениной и трагедия светского общества. Один из величайших романов о страсти, долге и семье.",
+    "price": 1090,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.6,
-    "inStock": true
+    "inStock": true,
+    "pages": 864,
+    "year": 1877,
+    "cover": "#5a2f3f"
   },
   {
     "id": "idiot",
     "title": "Идиот",
     "author": "Фёдор Достоевский",
-    "genre": "Роман",
-    "price": 780,
-    "year": 1869,
-    "pages": 640,
     "description": "Князь Мышкин — «положительно прекрасный человек» — сталкивается с жестокостью и страстями петербургского общества.",
+    "price": 780,
+    "oldPrice": 900,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.5,
     "inStock": true,
-    "oldPrice": 900
+    "pages": 640,
+    "year": 1869,
+    "cover": "#2f3f5a"
   },
   {
     "id": "otcy-i-deti",
     "title": "Отцы и дети",
     "author": "Иван Тургенев",
-    "genre": "Роман",
-    "price": 650,
-    "year": 1862,
-    "pages": 288,
     "description": "Конфликт поколений и идей: нигилист Базаров против устоев старшего поколения. Классика русской прозы.",
+    "price": 650,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.3,
-    "inStock": true
+    "inStock": true,
+    "pages": 288,
+    "year": 1862,
+    "cover": "#3f2a1a"
   },
   {
     "id": "geroy-nashego-vremeni",
     "title": "Герой нашего времени",
     "author": "Михаил Лермонтов",
-    "genre": "Роман",
-    "price": 590,
-    "year": 1840,
-    "pages": 224,
     "description": "Портрет Печорина — лишнего человека эпохи. Психологический роман о свободе, скуке и одиночестве.",
+    "price": 590,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.8,
-    "inStock": false
+    "inStock": false,
+    "pages": 224,
+    "year": 1840,
+    "cover": "#5a3b2e"
   },
   {
     "id": "revizor",
     "title": "Ревизор",
     "author": "Николай Гоголь",
-    "genre": "Драма",
-    "price": 420,
-    "year": 1836,
-    "pages": 160,
     "description": "Сатирическая комедия о том, как уездные чиновники приняли мелкого чиновника за ревизора. Бессмертный гоголевский юмор.",
+    "price": 420,
+    "oldPrice": null,
+    "genres": [
+      "Драма"
+    ],
     "rating": 4.6,
-    "inStock": true
+    "inStock": true,
+    "pages": 160,
+    "year": 1836,
+    "cover": "#33463a"
   },
   {
     "id": "cvety-dlya-eldzhernona",
     "title": "Цветы для Элджернона",
     "author": "Дэниел Киз",
-    "genre": "Фантастика",
-    "price": 690,
-    "year": 1966,
-    "pages": 320,
     "description": "Эксперимент делает умственно отсталого Чарли гением. Трогательная история о разуме, одиночестве и человечности.",
+    "price": 690,
+    "oldPrice": 860,
+    "genres": [
+      "Фантастика"
+    ],
     "rating": 4.7,
     "inStock": true,
-    "oldPrice": 860
+    "pages": 320,
+    "year": 1966,
+    "cover": "#6b3b3b"
   },
   {
     "id": "tri-tovarishcha",
     "title": "Три товарища",
     "author": "Эрих Мария Ремарк",
-    "genre": "Роман",
-    "price": 870,
-    "year": 1936,
-    "pages": 480,
     "description": "Дружба и любовь на фоне послевоенной Германии. Ремарк о верности, потерях и цене человеческого тепла.",
+    "price": 870,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.4,
-    "inStock": true
+    "inStock": true,
+    "pages": 480,
+    "year": 1936,
+    "cover": "#4a3b6b"
   },
   {
     "id": "ubijstvo-rodzhera-ekroyda",
     "title": "Убийство Роджера Экройда",
     "author": "Агата Кристи",
-    "genre": "Детектив",
-    "price": 610,
-    "year": 1926,
-    "pages": 304,
     "description": "Эркюль Пуаро расследует смерть в тихом английском поместье. Один из самых известных детективов с неожиданной развязкой.",
+    "price": 610,
+    "oldPrice": 730,
+    "genres": [
+      "Детектив"
+    ],
     "rating": 4.5,
     "inStock": true,
-    "oldPrice": 730
+    "pages": 304,
+    "year": 1926,
+    "cover": "#2f4557"
   },
   {
     "id": "hobbit",
     "title": "Хоббит",
     "author": "Дж. Р. Р. Толкин",
-    "genre": "Фэнтези",
-    "price": 890,
-    "year": 1937,
-    "pages": 320,
     "description": "Бильбо Бэггинс отправляется в путешествие с гномами и Гэндальфом. Сказочное начало легендариума Средиземья.",
+    "price": 890,
+    "oldPrice": null,
+    "genres": [
+      "Фэнтези"
+    ],
     "rating": 4.8,
-    "inStock": true
+    "inStock": true,
+    "pages": 320,
+    "year": 1937,
+    "cover": "#6f4a2c"
   },
   {
     "id": "gordost-i-predubezhdenie",
     "title": "Гордость и предубеждение",
     "author": "Джейн Остин",
-    "genre": "Роман",
-    "price": 740,
-    "year": 1813,
-    "pages": 416,
     "description": "Элизабет Беннет и мистер Дарси: любовь, ирония и нравы английского общества. Классика романтической прозы.",
+    "price": 740,
+    "oldPrice": null,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.6,
-    "inStock": false
+    "inStock": false,
+    "pages": 416,
+    "year": 1813,
+    "cover": "#4b5a32"
   },
   {
     "id": "portret-doriana-greya",
     "title": "Портрет Дориана Грея",
     "author": "Оскар Уайльд",
-    "genre": "Роман",
-    "price": 660,
-    "year": 1890,
-    "pages": 320,
     "description": "Портрет стареет вместо своего героя. Философская притча о красоте, пороке и цене вечной молодости.",
+    "price": 660,
+    "oldPrice": 860,
+    "genres": [
+      "Роман"
+    ],
     "rating": 4.7,
     "inStock": true,
-    "oldPrice": 860
+    "pages": 320,
+    "year": 1890,
+    "cover": "#5a2f3f"
   },
   {
     "id": "avtostopom-po-galaktike",
     "title": "Автостопом по галактике",
     "author": "Дуглас Адамс",
-    "genre": "Фантастика",
-    "price": 720,
-    "year": 1979,
-    "pages": 224,
     "description": "Абсурдное и смешное путешествие по Вселенной с полотенцем наперевес. Культовая сатирическая фантастика.",
+    "price": 720,
+    "oldPrice": null,
+    "genres": [
+      "Фантастика"
+    ],
     "rating": 4.3,
-    "inStock": true
+    "inStock": true,
+    "pages": 224,
+    "year": 1979,
+    "cover": "#2f3f5a"
   }
 ]

@@ -1,4 +1,4 @@
-import { makeOrderId } from "../api/orders";
+import { makeOrderId } from "./makeOrderId";
 import { DELIVERY, PAYMENT } from "./options";
 import type { Order, OrderCustomer, OrderItem } from "./types";
 
@@ -8,6 +8,7 @@ interface CreateOrderInput {
   paymentType: string;
   items: OrderItem[];
   subtotal: number;
+  existingIds?: readonly string[];
 }
 
 export function createOrder(input: CreateOrderInput): Order {
@@ -15,7 +16,7 @@ export function createOrder(input: CreateOrderInput): Order {
   const payment = PAYMENT[input.paymentType];
 
   return {
-    id: makeOrderId(),
+    id: makeOrderId(input.existingIds ?? []),
     createdAt: new Date().toISOString(),
     customer: input.customer,
     delivery: {

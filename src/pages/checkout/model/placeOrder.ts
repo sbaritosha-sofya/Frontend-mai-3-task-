@@ -1,5 +1,5 @@
 import type { Book } from "../../../entities/book";
-import { createOrder, saveOrder } from "../../../entities/order";
+import { createOrder, loadOrders, saveOrder } from "../../../entities/order";
 import type { OrderItem } from "../../../entities/order";
 import type { CheckoutFormState } from "./checkoutTypes";
 
@@ -16,8 +16,8 @@ export function placeOrder(input: PlaceOrderInput): string {
     bookId: book.id,
     title: book.title,
     author: book.author,
-    price: book.price,
-    qty,
+    unitPrice: book.price,
+    quantity: qty,
   }));
 
   const customer = {
@@ -39,6 +39,7 @@ export function placeOrder(input: PlaceOrderInput): string {
     paymentType: input.payment,
     items,
     subtotal: input.subtotal,
+    existingIds: loadOrders().map((existing) => existing.id),
   });
 
   saveOrder(order);

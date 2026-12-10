@@ -80,3 +80,12 @@
 .cover--sm .cover-number { font-size: 1.1rem; }
 .cover--sm .cover-title,
 .cover--sm .cover-author { display: none; }
+
+.cover--image {
+  padding: 0;
+}
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -1,7 +1,6 @@
 import type { Order, OrderCustomer, OrderItem } from "../model/types";
 import { isNumber, isRecord, isString } from "../../../shared/lib/guards";
-
-const STORAGE_KEY = "literatoria.orders.v1";
+import { ORDERS_STORAGE_KEY } from "../../../shared/lib/storageKeys";
 
 function isOrderItem(value: unknown): value is OrderItem {
   if (!isRecord(value)) return false;
@@ -9,8 +8,8 @@ function isOrderItem(value: unknown): value is OrderItem {
     isString(value.bookId) &&
     isString(value.title) &&
     isString(value.author) &&
-    isNumber(value.price) &&
-    isNumber(value.qty)
+    isNumber(value.unitPrice) &&
+    isNumber(value.quantity)
   );
 }
 
@@ -55,7 +54,7 @@ function isOrder(value: unknown): value is Order {
 
 export function loadOrders(): Order[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(ORDERS_STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -69,7 +68,7 @@ export function saveOrder(order: Order): void {
   try {
     const orders = loadOrders();
     orders.unshift(order);
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
   } catch {
     return;
   }
@@ -77,10 +76,4 @@ export function saveOrder(order: Order): void {
 
 export function getOrder(id: string): Order | null {
   return loadOrders().find((order) => order.id === id) ?? null;
-}
-
-export function makeOrderId(): string {
-  const time = Date.now().toString(36).toUpperCase().slice(-5);
-  const rand = Math.random().toString(36).slice(2, 5).toUpperCase();
-  return `LT-${time}${rand}`;
 }

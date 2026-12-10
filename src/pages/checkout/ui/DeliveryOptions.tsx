@@ -65,9 +65,13 @@ export function DeliveryOptions({
               onChange={onCityChange}
               autoComplete="address-level2"
               className={errors.city ? "is-invalid" : undefined}
+              aria-invalid={errors.city ? true : undefined}
+              aria-describedby={errors.city ? "f-city-error" : undefined}
             />
             {errors.city ? (
-              <span className="field-error">{errors.city}</span>
+              <span className="field-error" id="f-city-error">
+                {errors.city}
+              </span>
             ) : null}
           </div>
           <div className="field">
@@ -80,9 +84,13 @@ export function DeliveryOptions({
               onChange={onAddressChange}
               autoComplete="street-address"
               className={errors.address ? "is-invalid" : undefined}
+              aria-invalid={errors.address ? true : undefined}
+              aria-describedby={errors.address ? "f-address-error" : undefined}
             />
             {errors.address ? (
-              <span className="field-error">{errors.address}</span>
+              <span className="field-error" id="f-address-error">
+                {errors.address}
+              </span>
             ) : null}
           </div>
         </div>

@@ -2,6 +2,7 @@ import "./OrdersPage.css";
 import { Link } from "react-router-dom";
 import { isOrderPaid, loadOrders } from "../../../entities/order";
 import { formatPrice } from "../../../shared/lib/formatPrice";
+import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
 
 function formatDate(iso: string): string {
   try {
@@ -16,6 +17,7 @@ function formatDate(iso: string): string {
 
 export function OrdersPage() {
   const orders = loadOrders();
+  useDocumentTitle("История заказов");
 
   if (!orders.length) {
     return (
@@ -118,9 +120,9 @@ export function OrdersPage() {
               {order.items.map((item) => (
                 <li className="mini-item" key={item.bookId}>
                   <span>
-                    {item.qty} &times; {item.title}
+                    {item.quantity} &times; {item.title}
                   </span>
-                  <span>{formatPrice(item.price * item.qty)}</span>
+                  <span>{formatPrice(item.unitPrice * item.quantity)}</span>
                 </li>
               ))}
             </ul>

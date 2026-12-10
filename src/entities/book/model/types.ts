@@ -2,12 +2,13 @@ export interface Book {
   id: string;
   title: string;
   author: string;
-  genre: string;
-  price: number;
-  year: number;
-  pages: number;
   description: string;
+  price: number;
+  oldPrice: number | null;
+  genres: string[];
   rating: number;
   inStock: boolean;
-  oldPrice?: number;
+  pages: number;
+  year: number;
+  cover: string;
 }

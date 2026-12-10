@@ -2,6 +2,8 @@ import "./OrderSuccessPage.css";
 import { Link, useParams } from "react-router-dom";
 import { getOrder, isOrderPaid } from "../../../entities/order";
 import { formatPrice } from "../../../shared/lib/formatPrice";
+import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
+import { EmptyState } from "../../../shared/ui/EmptyState";
 
 function formatDate(iso: string): string {
   try {
@@ -17,25 +19,22 @@ function formatDate(iso: string): string {
 export function OrderSuccessPage() {
   const { id } = useParams<{ id: string }>();
   const order = id ? getOrder(id) : null;
+  useDocumentTitle(order ? `Заказ № ${order.id}` : "Заказ не найден");
 
   if (!order) {
     return (
       <section className="page">
-        <div className="order-success">
-          <h1>Заказ не найден</h1>
-          <p className="muted">
-            Возможно, ссылка устарела или такого заказа нет в истории текущего
-            браузера.
-          </p>
-          <div className="order-success-actions">
-            <Link className="btn btn-primary" to="/orders">
-              К истории заказов
-            </Link>
-            <Link className="btn" to="/">
-              В каталог
-            </Link>
-          </div>
-        </div>
+        <EmptyState
+          title="Заказ не найден"
+          description="Возможно, ссылка устарела или такого заказа нет в истории текущего браузера."
+        >
+          <Link className="btn btn-primary" to="/orders">
+            К истории заказов
+          </Link>
+          <Link className="btn" to="/">
+            В каталог
+          </Link>
+        </EmptyState>
       </section>
     );
   }
@@ -70,10 +69,10 @@ export function OrderSuccessPage() {
                   <span className="muted small">{item.author}</span>
                 </span>
                 <span className="order-view-item-qty">
-                  {item.qty} &times; {formatPrice(item.price)}
+                  {item.quantity} &times; {formatPrice(item.unitPrice)}
                 </span>
                 <span className="order-view-item-sum">
-                  {formatPrice(item.price * item.qty)}
+                  {formatPrice(item.unitPrice * item.quantity)}
                 </span>
               </li>
             ))}

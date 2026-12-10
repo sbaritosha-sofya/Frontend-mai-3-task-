@@ -40,7 +40,8 @@ export function CartItem({
           type="button"
           onClick={onDecrease}
           disabled={qty <= 1}
-          aria-label="Меньше"
+          aria-label="Уменьшить количество"
+          title="Уменьшить количество"
         >
           &minus;
         </button>
@@ -49,7 +50,8 @@ export function CartItem({
           type="button"
           onClick={onIncrease}
           disabled={!canIncrease}
-          aria-label="Больше"
+          aria-label="Увеличить количество"
+          title="Увеличить количество"
         >
           +
         </button>
@@ -60,6 +62,7 @@ export function CartItem({
         type="button"
         onClick={onRemove}
         aria-label="Удалить"
+        title="Удалить"
       >
         &times;
       </button>

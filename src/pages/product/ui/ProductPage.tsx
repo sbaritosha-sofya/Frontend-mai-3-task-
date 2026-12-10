@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./ProductPage.css";
-import { books, Cover } from "../../../entities/book";
+import { books, Cover, getDiscountPercent } from "../../../entities/book";
 import { MAX_QTY, useCart } from "../../../entities/cart";
 import { formatPrice } from "../../../shared/lib/formatPrice";
+import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
+import { EmptyState } from "../../../shared/ui/EmptyState";
 
 export function ProductPage() {
   const { id } = useParams<{ id: string }>();
@@ -17,26 +19,24 @@ export function ProductPage() {
   }, [id]);
 
   const book = id ? books.find((item) => item.id === id) : undefined;
+  useDocumentTitle(book ? book.title : "Товар не найден");
 
   if (!book) {
     return (
       <section className="page">
-        <div className="product-missing">
-          <h1>Товар не найден</h1>
-          <p className="muted">
-            Возможно, ссылка устарела или такой книги нет в каталоге.
-          </p>
+        <EmptyState
+          title="Товар не найден"
+          description="Возможно, ссылка устарела или такой книги нет в каталоге."
+        >
           <Link className="btn btn-primary" to="/">
             Перейти в каталог
           </Link>
-        </div>
+        </EmptyState>
       </section>
     );
   }
 
-  const discount = book.oldPrice
-    ? Math.round((1 - book.price / book.oldPrice) * 100)
-    : 0;
+  const discount = getDiscountPercent(book.price, book.oldPrice);
 
   const decrease = () => {
     setQty((value) => Math.max(1, value - 1));
@@ -66,7 +66,7 @@ export function ProductPage() {
 
         <div className="product-info">
           <div className="product-tags">
-            <span className="product-genre">{book.genre}</span>
+            <span className="product-genre">{book.genres.join(", ")}</span>
             <span className="product-rating">★ {book.rating.toFixed(1)}</span>
           </div>
 
@@ -96,7 +96,7 @@ export function ProductPage() {
             </div>
             <div>
               <dt>Жанр</dt>
-              <dd>{book.genre}</dd>
+              <dd>{book.genres.join(", ")}</dd>
             </div>
           </dl>
 
@@ -110,6 +110,7 @@ export function ProductPage() {
                   onClick={decrease}
                   disabled={qty <= 1}
                   aria-label="Уменьшить количество"
+                  title="Уменьшить количество"
                 >
                   &minus;
                 </button>
@@ -121,6 +122,7 @@ export function ProductPage() {
                   onClick={increase}
                   disabled={qty >= MAX_QTY}
                   aria-label="Увеличить количество"
+                  title="Увеличить количество"
                 >
                   +
                 </button>

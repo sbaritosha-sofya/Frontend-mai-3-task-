@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { books } from "../../../entities/book";
-import { useCart } from "../../../entities/cart";
+import { computeCartTotals, useCart } from "../../../entities/cart";
 import { DELIVERY } from "../../../entities/order";
 import { EMPTY_FORM } from "./checkoutTypes";
 import type { CheckoutFormState } from "./checkoutTypes";
@@ -21,8 +21,7 @@ export function useCheckout() {
     const book = books.find((item) => item.id === id);
     return book ? [{ book, qty: cart[id] }] : [];
   });
-  const count = items.reduce((sum, item) => sum + item.qty, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.book.price * item.qty, 0);
+  const { count, subtotal } = computeCartTotals(items);
   const deliveryCost = DELIVERY[delivery].cost;
   const total = subtotal + deliveryCost;
 

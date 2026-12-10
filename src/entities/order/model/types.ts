@@ -11,8 +11,8 @@ export interface OrderItem {
   bookId: string;
   title: string;
   author: string;
-  price: number;
-  qty: number;
+  unitPrice: number;
+  quantity: number;
 }
 
 export interface Order {

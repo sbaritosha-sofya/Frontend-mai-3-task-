@@ -1,9 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { sumQuantity } from "./totals";
+import type { PersistedCart } from "./types";
+import { isRecord, isString } from "../../../shared/lib/guards";
+import { CART_STORAGE_KEY } from "../../../shared/lib/storageKeys";
 
 type CartState = Record<string, number>;
-
-const STORAGE_KEY = "literatoria.cart.v1";
 
 export const MAX_QTY = 10;
 
@@ -20,15 +22,16 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 function loadCart(): CartState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
     if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return {};
 
     const clean: CartState = {};
-    Object.entries(parsed).forEach(([id, value]) => {
-      const qty = Math.floor(Number(value));
-      if (qty > 0) clean[id] = Math.min(qty, MAX_QTY);
+    parsed.forEach((entry) => {
+      if (!isRecord(entry) || !isString(entry.productId)) return;
+      const qty = Math.floor(Number(entry.quantity));
+      if (qty > 0) clean[entry.productId] = Math.min(qty, MAX_QTY);
     });
     return clean;
   } catch {
@@ -41,13 +44,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      const persisted: PersistedCart = Object.entries(cart).map(
+        ([productId, quantity]) => ({ productId, quantity })
+      );
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(persisted));
     } catch {
     }
   }, [cart]);
 
   const value = useMemo<CartContextValue>(() => {
-    const count = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+    const count = sumQuantity(cart);
 
     return {
       cart,

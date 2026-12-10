@@ -39,16 +39,26 @@ export function CheckoutForm({ checkout }: CheckoutFormProps) {
           Комментарий к заказу
         </h3>
         <div className="field">
+          <label htmlFor="f-comment" className="visually-hidden">
+            Комментарий к заказу
+          </label>
           <textarea
+            id="f-comment"
             rows={3}
             maxLength={300}
             placeholder="Необязательно"
             value={checkout.form.comment}
             onChange={checkout.update("comment")}
             className={checkout.errors.comment ? "is-invalid" : undefined}
+            aria-invalid={checkout.errors.comment ? true : undefined}
+            aria-describedby={
+              checkout.errors.comment ? "f-comment-error" : undefined
+            }
           />
           {checkout.errors.comment ? (
-            <span className="field-error">{checkout.errors.comment}</span>
+            <span className="field-error" id="f-comment-error">
+              {checkout.errors.comment}
+            </span>
           ) : null}
         </div>
       </div>

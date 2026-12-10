@@ -1,10 +1,12 @@
 import "./CheckoutPage.css";
 import { useCheckout } from "../model/useCheckout";
+import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
 import { CheckoutForm } from "./CheckoutForm";
 import { OrderSummary } from "./OrderSummary";
 
 export function CheckoutPage() {
   const checkout = useCheckout();
+  useDocumentTitle("Оформление заказа");
   const hasUnavailable = checkout.items.some((item) => !item.book.inStock);
   const isEmpty = checkout.items.length === 0;
   const submitDisabled = isEmpty || hasUnavailable;
