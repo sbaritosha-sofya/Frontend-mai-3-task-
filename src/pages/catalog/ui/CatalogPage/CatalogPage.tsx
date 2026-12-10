@@ -8,12 +8,12 @@ import {
   parsePrice,
   resolveSort,
   selectBooks,
-} from "../../../entities/book";
-import { useCart } from "../../../entities/cart";
-import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
-import { CatalogSearch } from "./CatalogSearch";
-import { CatalogFilters } from "./CatalogFilters";
-import { CatalogEmpty } from "./CatalogEmpty";
+} from "../../../../entities/book";
+import { useCart } from "../../../../entities/cart";
+import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
+import { CatalogSearch } from "../CatalogSearch";
+import { CatalogFilters } from "../CatalogFilters";
+import { CatalogEmpty } from "../CatalogEmpty";
 
 const ALL_GENRES = getGenres(books);
 const PRICE_MIN = Math.min(...books.map((book) => book.price));

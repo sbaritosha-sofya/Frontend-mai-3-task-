@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./ProductPage.css";
-import { books, Cover, getDiscountPercent } from "../../../entities/book";
-import { MAX_QTY, useCart } from "../../../entities/cart";
-import { formatPrice } from "../../../shared/lib/formatPrice";
-import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
-import { EmptyState } from "../../../shared/ui/EmptyState";
+import { books, Cover, getDiscountPercent } from "../../../../entities/book";
+import { MAX_QTY, useCart } from "../../../../entities/cart";
+import { formatPrice } from "../../../../shared/lib/formatPrice";
+import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
+import { EmptyState } from "../../../../shared/ui/EmptyState/EmptyState";
 
 export function ProductPage() {
   const { id } = useParams<{ id: string }>();

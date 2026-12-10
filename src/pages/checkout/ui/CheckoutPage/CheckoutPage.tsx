@@ -1,8 +1,8 @@
 import "./CheckoutPage.css";
-import { useCheckout } from "../model/useCheckout";
-import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
-import { CheckoutForm } from "./CheckoutForm";
-import { OrderSummary } from "./OrderSummary";
+import { useCheckout } from "../../model/useCheckout";
+import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
+import { CheckoutForm } from "../CheckoutForm";
+import { OrderSummary } from "../OrderSummary";
 
 export function CheckoutPage() {
   const checkout = useCheckout();

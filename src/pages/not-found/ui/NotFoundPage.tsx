@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
-import { EmptyState } from "../../../shared/ui/EmptyState";
+import { EmptyState } from "../../../shared/ui/EmptyState/EmptyState";
 
 export function NotFoundPage() {
   useDocumentTitle("Страница не найдена");

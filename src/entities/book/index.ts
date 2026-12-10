@@ -1,5 +1,5 @@
-export { BookCard } from "./ui/BookCard";
-export { Cover } from "./ui/Cover";
+export { BookCard } from "./ui/BookCard/BookCard";
+export { Cover } from "./ui/Cover/Cover";
 export { books } from "./api/books";
 export {
   CATALOG_SORT_OPTIONS,

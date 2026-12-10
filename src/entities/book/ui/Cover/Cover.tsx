@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Book } from "../model/types";
+import type { Book } from "../../model/types";
 import "./Cover.css";
 
 interface CoverProps {

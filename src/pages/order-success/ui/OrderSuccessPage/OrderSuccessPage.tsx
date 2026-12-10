@@ -1,9 +1,9 @@
 import "./OrderSuccessPage.css";
 import { Link, useParams } from "react-router-dom";
-import { getOrder, isOrderPaid } from "../../../entities/order";
-import { formatPrice } from "../../../shared/lib/formatPrice";
-import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
-import { EmptyState } from "../../../shared/ui/EmptyState";
+import { getOrder, isOrderPaid } from "../../../../entities/order";
+import { formatPrice } from "../../../../shared/lib/formatPrice";
+import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
+import { EmptyState } from "../../../../shared/ui/EmptyState/EmptyState";
 
 function formatDate(iso: string): string {
   try {

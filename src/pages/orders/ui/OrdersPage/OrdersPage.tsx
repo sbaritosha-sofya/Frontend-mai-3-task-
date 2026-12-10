@@ -1,8 +1,8 @@
 import "./OrdersPage.css";
 import { Link } from "react-router-dom";
-import { isOrderPaid, loadOrders } from "../../../entities/order";
-import { formatPrice } from "../../../shared/lib/formatPrice";
-import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
+import { isOrderPaid, loadOrders } from "../../../../entities/order";
+import { formatPrice } from "../../../../shared/lib/formatPrice";
+import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
 
 function formatDate(iso: string): string {
   try {

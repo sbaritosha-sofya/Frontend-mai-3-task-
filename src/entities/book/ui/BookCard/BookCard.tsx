@@ -1,9 +1,9 @@
 import "./BookCard.css";
 import { Link } from "react-router-dom";
-import { Cover } from "./Cover";
-import { getDiscountPercent } from "../model/discount";
-import { formatPrice } from "../../../shared/lib/formatPrice";
-import type { Book } from "../model/types";
+import { Cover } from "../Cover/Cover";
+import { getDiscountPercent } from "../../model/discount";
+import { formatPrice } from "../../../../shared/lib/formatPrice";
+import type { Book } from "../../model/types";
 
 interface BookCardProps {
   book: Book;

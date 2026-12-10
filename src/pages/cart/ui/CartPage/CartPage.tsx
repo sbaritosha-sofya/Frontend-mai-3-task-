@@ -1,10 +1,10 @@
 import "./CartPage.css";
 import { Link } from "react-router-dom";
-import { books } from "../../../entities/book";
-import { computeCartTotals, useCart } from "../../../entities/cart";
-import { useDocumentTitle } from "../../../shared/lib/useDocumentTitle";
-import { CartItem } from "./CartItem";
-import { CartSummary } from "./CartSummary";
+import { books } from "../../../../entities/book";
+import { computeCartTotals, useCart } from "../../../../entities/cart";
+import { useDocumentTitle } from "../../../../shared/lib/useDocumentTitle";
+import { CartItem } from "../CartItem";
+import { CartSummary } from "../CartSummary";
 
 export function CartPage() {
   const { cart, setQuantity, removeFromCart, clearCart } = useCart();

@@ -1,6 +1,6 @@
 import { CATALOG_SORT_OPTIONS } from "../../../entities/book";
 import type { CatalogSort } from "../../../entities/book";
-import { Select } from "../../../shared/ui/Select";
+import { Select } from "../../../shared/ui/Select/Select";
 
 interface CatalogFiltersProps {
   genres: string[];

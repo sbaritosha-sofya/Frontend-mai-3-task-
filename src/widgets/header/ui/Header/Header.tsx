@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
-import favicon from "../../../shared/assets/favicon.svg";
-import { useCart } from "../../../entities/cart";
+import favicon from "../../../../shared/assets/favicon.svg";
+import { useCart } from "../../../../entities/cart";
 import "./Header.css";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
